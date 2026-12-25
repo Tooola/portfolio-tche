@@ -1,0 +1,42 @@
+# Configuration Netlify (déploiement frontend React + Vite + proxy API vers Render)
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  VITE_API_URL = "/api"
+
+# Remplacez https://fayomi-portfolio-api.onrender.com par l'URL réelle de votre service Render !
+# Grâce à ce proxy first-party, les cookies HTTP-only du CMS fonctionnent sur tous les navigateurs (Safari, Chrome, mobile).
+[[redirects]]
+  from = "/api/*"
+  to = "https://fayomi-portfolio-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "https://fayomi-portfolio-api.onrender.com/sitemap.xml"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "https://fayomi-portfolio-api.onrender.com/robots.txt"
+  status = 200
+  force = true
+
+# Rewrite SPA pour React Router (doit rester EN DERNIER)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

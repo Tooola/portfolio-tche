@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+dist/
+client/dist/
+server/dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Uploads & runtime artifacts
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Coverage & cache
+coverage/
+.vite/
+.mongodb-binaries/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
