@@ -171,7 +171,7 @@ export function PublicLayout() {
       </main>
 
       <footer className="mt-24 border-t border-theme bg-[var(--bg-secondary)]/70">
-        <div className="container-page py-14">
+        <div className="container-page pb-24 pt-14 sm:pb-20">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
               <Link to="/" className="inline-flex items-center">
@@ -260,9 +260,8 @@ export function PublicLayout() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-theme pt-6 text-xs text-muted sm:flex-row sm:items-center">
+          <div className="mt-12 border-t border-theme pt-6 text-xs text-muted">
             <p>© {new Date().getFullYear()} {profile?.fullName || 'FAYOMI Jésutola Ezéchias'}. Tous droits réservés.</p>
-            <p>Architecture React · TypeScript · Node.js · Express · MongoDB</p>
           </div>
         </div>
       </footer>
