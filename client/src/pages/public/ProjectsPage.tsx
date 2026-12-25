@@ -7,9 +7,11 @@ import { ProjectCard } from '../../components/projects/ProjectCard';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
 import { cn, PROJECT_CATEGORIES } from '../../utils/helpers';
 
 export function ProjectsPage() {
+  const { t } = useLanguage();
   useDocumentMeta({
     title: 'Portfolio & Projets — FAYOMI Jésutola Ezéchias',
     description:
@@ -52,14 +54,13 @@ export function ProjectsPage() {
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-          Portfolio
+          {t('projects.eyebrow')}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-          Projets & études de cas
+          {t('projects.title')}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-secondary-theme">
-          Chaque projet indique avec transparence son statut réel (déployé, réalisé, développé non
-          déployé, prototype ou concept) ainsi que la nature de ma participation.
+          {t('projects.subtitle')}
         </p>
       </div>
 
@@ -86,7 +87,7 @@ export function ProjectsPage() {
                     : 'border-theme bg-[var(--bg-secondary)] text-secondary-theme hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent',
                 )}
               >
-                {cat.label}
+                {t(`cat.${cat.value}` as TranslationKey)}
               </button>
             );
           })}
@@ -98,7 +99,7 @@ export function ProjectsPage() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Rechercher un projet ou une techno..."
+            placeholder={t('projects.searchPlaceholder')}
             className="input-field pl-10"
             aria-label="Rechercher un projet"
           />

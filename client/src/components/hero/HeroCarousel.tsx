@@ -13,6 +13,7 @@ import {
 import type { HeroCampaign, HeroCarouselConfig, Profile, SiteSettings } from '../../types';
 import { HeroAmbientEffect } from './HeroAmbientEffect';
 import { useBrandOverride } from '../../context/BrandOverrideContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { cn, resolveMediaUrl } from '../../utils/helpers';
 
 type HeroSlide =
@@ -31,6 +32,7 @@ export function HeroCarousel({
   carouselConfig?: HeroCarouselConfig;
 }) {
   const { setLogoOverride } = useBrandOverride();
+  const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -140,7 +142,7 @@ export function HeroCarousel({
               to="/projets"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-[#1D4ED8] hover:to-[#0284C7] sm:w-auto"
             >
-              Découvrir mes projets
+              {t('hero.viewProjects')}
               <ArrowRight className="h-4 w-4" />
             </Link>
 
@@ -148,7 +150,7 @@ export function HeroCarousel({
               to="/contact"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-theme bg-[var(--bg-secondary)] px-6 py-3 text-sm font-semibold transition hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent sm:w-auto"
             >
-              Me contacter
+              {t('hero.contact')}
             </Link>
 
             {cvUrl ? (
@@ -160,7 +162,7 @@ export function HeroCarousel({
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-secondary-theme transition hover:bg-slate-500/10 hover:text-[var(--text-primary)] sm:w-auto"
               >
                 <Download className="h-4 w-4" />
-                Télécharger mon CV
+                {t('hero.downloadCv')}
               </a>
             ) : (
               <Link
@@ -168,7 +170,7 @@ export function HeroCarousel({
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-muted transition hover:text-electric dark:hover:text-cyanaccent sm:w-auto"
               >
                 <Download className="h-4 w-4" />
-                CV (via CMS)
+                {t('hero.cvViaCms')}
               </Link>
             )}
           </div>

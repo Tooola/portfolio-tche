@@ -287,7 +287,18 @@ export interface AdminUser {
   email: string;
   role: 'superadmin' | 'admin';
   isActive: boolean;
+  otpEnabled?: boolean;
   lastLoginAt?: string;
+}
+
+export interface AuditLogItem {
+  _id: string;
+  email: string;
+  action: string;
+  status: 'success' | 'warning' | 'danger';
+  details: string;
+  ipHash?: string;
+  createdAt: string;
 }
 
 export interface DashboardStats {

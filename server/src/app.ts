@@ -6,6 +6,7 @@ import { allowedOrigins, env } from './config/env.js';
 import { getDatabaseStatus } from './config/db.js';
 import { globalApiLimiter } from './middlewares/rateLimit.js';
 import { sanitizeNoSql } from './middlewares/sanitize.js';
+import { verifyMutationOrigin } from './middlewares/security.js';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import publicRoutes from './routes/publicRoutes.js';
 import authRoutes from './routes/authRoutes.js';
@@ -22,8 +23,17 @@ export function createApp() {
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
       contentSecurityPolicy: false,
+      hsts: env.NODE_ENV === 'production' ? { maxAge: 31536000, includeSubDomains: true } : false,
+      referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     }),
   );
+
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    next();
+  });
+
+  app.disable('x-powered-by');
 
   app.use(
     cors({
@@ -82,6 +92,9 @@ export function createApp() {
   });
 
   app.use('/api', globalApiLimiter);
+
+  // Defense-in-depth CSRF origin guard on admin mutations
+  app.use('/api/admin', verifyMutationOrigin);
 
   // Routes
   app.use('/api/admin/auth', authRoutes);

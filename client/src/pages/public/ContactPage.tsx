@@ -7,6 +7,7 @@ import { MapPin, Mail, MessageCircle, Linkedin, Send, CheckCircle2 } from 'lucid
 import { publicApi } from '../../services/publicApi';
 import { Button } from '../../components/ui/Button';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { getVisitorId } from '../../hooks/useAnalyticsTracker';
 import { buildWhatsAppUrl } from '../../utils/helpers';
@@ -33,6 +34,7 @@ export function ContactPage() {
   });
 
   const toast = useToast();
+  const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
 
   const { data: bootstrap } = useQuery({
@@ -76,15 +78,13 @@ export function ContactPage() {
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-          Contact
+          {t('contact.eyebrow')}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-          Échangeons sur votre besoin
+          {t('contact.title')}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-secondary-theme">
-          Entreprises, recruteurs, équipes produit et partenaires techniques : utilisez le
-          formulaire ci-dessous pour m’écrire directement. Chaque message est enregistré de façon
-          sécurisée et consultable dans mon espace d’administration.
+          {t('contact.subtitle')}
         </p>
       </div>
 
@@ -206,12 +206,12 @@ export function ContactPage() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium">
-                      Nom complet
+                      {t('contact.nameLabel')}
                     </label>
                     <input
                       id="contact-name"
                       type="text"
-                      placeholder="Votre nom"
+                      placeholder={t('contact.namePlaceholder')}
                       className="input-field"
                       {...register('name')}
                     />
@@ -222,12 +222,12 @@ export function ContactPage() {
 
                   <div>
                     <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium">
-                      Adresse e-mail
+                      {t('contact.emailLabel')}
                     </label>
                     <input
                       id="contact-email"
                       type="email"
-                      placeholder="vous@organisation.com"
+                      placeholder={t('contact.emailPlaceholder')}
                       className="input-field"
                       {...register('email')}
                     />
@@ -239,12 +239,12 @@ export function ContactPage() {
 
                 <div>
                   <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-medium">
-                    Sujet
+                    {t('contact.subjectLabel')}
                   </label>
                   <input
                     id="contact-subject"
                     type="text"
-                    placeholder="Objet de votre prise de contact"
+                    placeholder={t('contact.subjectPlaceholder')}
                     className="input-field"
                     {...register('subject')}
                   />
@@ -255,12 +255,12 @@ export function ContactPage() {
 
                 <div>
                   <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium">
-                    Message
+                    {t('contact.messageLabel')}
                   </label>
                   <textarea
                     id="contact-message"
                     rows={6}
-                    placeholder="Présentez votre contexte, votre besoin ou l'opportunité envisagée..."
+                    placeholder={t('contact.messagePlaceholder')}
                     className="input-field resize-y"
                     {...register('message')}
                   />
@@ -271,7 +271,7 @@ export function ContactPage() {
 
                 <Button type="submit" size="lg" loading={isSubmitting} className="w-full sm:w-auto">
                   <Send className="h-4 w-4" />
-                  Envoyer le message
+                  {t('contact.send')}
                 </Button>
               </form>
             )}

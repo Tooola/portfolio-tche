@@ -9,6 +9,7 @@ import { MediaAsset } from '../models/MediaAsset.js';
 import { ApiError } from '../utils/ApiError.js';
 import { slugify } from '../utils/slugify.js';
 import { logger } from '../utils/logger.js';
+import { verifyFileSignature } from '../utils/security.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +46,16 @@ export async function saveUploadedFile(
   folder = 'general',
   resourceType: 'image' | 'raw' = 'image',
 ): Promise<UploadedMediaResult> {
+  // Security: verify real magic bytes instead of trusting client-supplied MIME header alone
+  if (!verifyFileSignature(file.buffer, file.mimetype)) {
+    throw new ApiError(
+      400,
+      'Contenu de fichier invalide ou ne correspondant pas au format déclaré.',
+      undefined,
+      'INVALID_FILE_SIGNATURE',
+    );
+  }
+
   const cleanFolder = safeFolder(folder);
   const baseName = slugify(path.parse(file.originalname).name) || 'asset';
   const uniqueSuffix = crypto.randomBytes(6).toString('hex');

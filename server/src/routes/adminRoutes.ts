@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../middlewares/auth.js';
 import { validateBody } from '../middlewares/validate.js';
+import { validateObjectIdParam } from '../middlewares/security.js';
 import { uploadDocument, uploadImage } from '../middlewares/upload.js';
 import { uploadLimiter } from '../middlewares/rateLimit.js';
 import {
@@ -70,6 +71,9 @@ import {
 const router = Router();
 
 router.use(requireAuth);
+
+// Validate MongoDB ObjectId on every :id route param to prevent CastError probing
+router.param('id', (req, res, next, _val) => validateObjectIdParam('id')(req, res, next));
 
 router.get('/dashboard', getDashboardStats);
 

@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { BrandOverrideProvider } from './context/BrandOverrideContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { AdminLayout } from './components/layout/AdminLayout';
 import { ProtectedAdminRoute } from './components/layout/ProtectedAdminRoute';
@@ -52,52 +53,54 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <ToastProvider>
-            <AuthProvider>
-              <BrandOverrideProvider>
-                <BrowserRouter>
-                  <Routes>
-                    {/* Public site */}
-                    <Route element={<PublicLayout />}>
-                      <Route path="/" element={<HomePage />} />
-                      <Route path="/a-propos" element={<AboutPage />} />
-                      <Route path="/formation" element={<EducationPage />} />
-                      <Route path="/competences" element={<SkillsPage />} />
-                      <Route path="/experiences" element={<ExperiencePage />} />
-                      <Route path="/projets" element={<ProjectsPage />} />
-                      <Route path="/projets/:slug" element={<ProjectDetailPage />} />
-                      <Route path="/contact" element={<ContactPage />} />
-                      <Route path="*" element={<NotFoundPage />} />
-                    </Route>
-
-                    {/* Admin Auth */}
-                    <Route path="/admin/login" element={<AdminLoginPage />} />
-                    <Route path="/admin/setup" element={<AdminSetupPage />} />
-                    <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />
-                    <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
-
-                    {/* Protected Admin CMS */}
-                    <Route element={<ProtectedAdminRoute />}>
-                      <Route path="/admin" element={<AdminLayout />}>
-                        <Route index element={<AdminDashboardPage />} />
-                        <Route path="analytics" element={<AdminAnalyticsPage />} />
-                        <Route path="campaigns" element={<AdminCampaignsPage />} />
-                        <Route path="projects" element={<AdminProjectsPage />} />
-                        <Route path="projects/:id" element={<AdminProjectEditorPage />} />
-                        <Route path="experiences" element={<AdminExperiencesPage />} />
-                        <Route path="education" element={<AdminEducationPage />} />
-                        <Route path="skills" element={<AdminSkillsPage />} />
-                        <Route path="profile" element={<AdminProfilePage />} />
-                        <Route path="messages" element={<AdminMessagesPage />} />
-                        <Route path="settings" element={<AdminSettingsPage />} />
-                        <Route path="account" element={<AdminAccountPage />} />
+          <LanguageProvider>
+            <ToastProvider>
+              <AuthProvider>
+                <BrandOverrideProvider>
+                  <BrowserRouter>
+                    <Routes>
+                      {/* Public site */}
+                      <Route element={<PublicLayout />}>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/a-propos" element={<AboutPage />} />
+                        <Route path="/formation" element={<EducationPage />} />
+                        <Route path="/competences" element={<SkillsPage />} />
+                        <Route path="/experiences" element={<ExperiencePage />} />
+                        <Route path="/projets" element={<ProjectsPage />} />
+                        <Route path="/projets/:slug" element={<ProjectDetailPage />} />
+                        <Route path="/contact" element={<ContactPage />} />
+                        <Route path="*" element={<NotFoundPage />} />
                       </Route>
-                    </Route>
-                  </Routes>
-                </BrowserRouter>
-              </BrandOverrideProvider>
-            </AuthProvider>
-          </ToastProvider>
+
+                      {/* Admin Auth */}
+                      <Route path="/admin/login" element={<AdminLoginPage />} />
+                      <Route path="/admin/setup" element={<AdminSetupPage />} />
+                      <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />
+                      <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
+
+                      {/* Protected Admin CMS */}
+                      <Route element={<ProtectedAdminRoute />}>
+                        <Route path="/admin" element={<AdminLayout />}>
+                          <Route index element={<AdminDashboardPage />} />
+                          <Route path="analytics" element={<AdminAnalyticsPage />} />
+                          <Route path="campaigns" element={<AdminCampaignsPage />} />
+                          <Route path="projects" element={<AdminProjectsPage />} />
+                          <Route path="projects/:id" element={<AdminProjectEditorPage />} />
+                          <Route path="experiences" element={<AdminExperiencesPage />} />
+                          <Route path="education" element={<AdminEducationPage />} />
+                          <Route path="skills" element={<AdminSkillsPage />} />
+                          <Route path="profile" element={<AdminProfilePage />} />
+                          <Route path="messages" element={<AdminMessagesPage />} />
+                          <Route path="settings" element={<AdminSettingsPage />} />
+                          <Route path="account" element={<AdminAccountPage />} />
+                        </Route>
+                      </Route>
+                    </Routes>
+                  </BrowserRouter>
+                </BrandOverrideProvider>
+              </AuthProvider>
+            </ToastProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </MotionConfig>

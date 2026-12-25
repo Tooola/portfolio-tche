@@ -1,10 +1,11 @@
 import { z } from 'zod';
+import { isSafeHttpOrRelativeUrl } from '../utils/security.js';
 
 const optionalUrl = z
   .string()
   .trim()
-  .refine((v) => !v || /^https?:\/\/.+/i.test(v) || v.startsWith('/'), {
-    message: 'URL invalide (doit commencer par http://, https:// ou /)',
+  .refine((v) => isSafeHttpOrRelativeUrl(v), {
+    message: 'URL invalide ou non sécurisée (seuls http://, https:// ou / sont autorisés)',
   })
   .optional()
   .default('');
@@ -55,6 +56,23 @@ export const resetPasswordSchema = z.object({
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Mot de passe actuel requis'),
   newPassword: z.string().min(10, 'Le nouveau mot de passe doit contenir au moins 10 caractères').max(128),
+});
+
+export const verifyOtpSchema = z.object({
+  challengeToken: z.string().trim().min(10, 'Session de vérification invalide'),
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Le code OTP doit contenir exactement 6 chiffres'),
+});
+
+export const resendOtpSchema = z.object({
+  challengeToken: z.string().trim().min(10, 'Session de vérification invalide'),
+});
+
+export const toggleOtpSchema = z.object({
+  enabled: z.boolean(),
+  currentPassword: z.string().min(1, 'Mot de passe actuel requis pour modifier la 2FA'),
 });
 
 // Projects

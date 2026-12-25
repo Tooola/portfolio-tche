@@ -3,6 +3,7 @@ import type { ApiResponse } from './publicApi';
 import type {
   AdminUser,
   AnalyticsResponse,
+  AuditLogItem,
   ContactMessage,
   DashboardStats,
   Education,
@@ -41,10 +42,41 @@ export const adminApi = {
     }),
 
   login: (payload: { email: string; password: string }) =>
-    apiRequest<ApiResponse<{ admin: AdminUser; token: string }>>('/admin/auth/login', {
+    apiRequest<
+      ApiResponse<{
+        admin?: AdminUser;
+        token?: string;
+        requiresOtp?: boolean;
+        challengeToken?: string;
+        maskedEmail?: string;
+      }>
+    >('/admin/auth/login', {
       method: 'POST',
       body: payload,
     }),
+
+  verifyOtp: (payload: { challengeToken: string; code: string }) =>
+    apiRequest<ApiResponse<{ admin: AdminUser; token: string }>>('/admin/auth/verify-otp', {
+      method: 'POST',
+      body: payload,
+    }),
+
+  resendOtp: (challengeToken: string) =>
+    apiRequest<ApiResponse<null>>('/admin/auth/resend-otp', {
+      method: 'POST',
+      body: { challengeToken },
+    }),
+
+  toggleOtp: (payload: { enabled: boolean; currentPassword: string }) =>
+    apiRequest<ApiResponse<{ admin: AdminUser }>>('/admin/auth/otp', {
+      method: 'PATCH',
+      body: payload,
+    }),
+
+  getAuditLogs: () =>
+    apiRequest<ApiResponse<{ logs: AuditLogItem[]; emailConfigured: boolean }>>(
+      '/admin/auth/audit-logs',
+    ).then((r) => r.data),
 
   logout: () => apiRequest<ApiResponse<null>>('/admin/auth/logout', { method: 'POST' }),
 

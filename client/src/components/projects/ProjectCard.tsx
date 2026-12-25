@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Layers, Cpu, Layout, Sparkles, Globe } from 'lucide-react';
 import type { Project } from '../../types';
 import { CATEGORY_LABELS, cn, resolveMediaUrl } from '../../utils/helpers';
+import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
 import { StatusBadge } from '../ui/Badge';
 
 const CATEGORY_VISUALS: Record<
@@ -88,7 +89,10 @@ export function ProjectCard({
   project: Project;
   featured?: boolean;
 }) {
+  const { lang, t } = useLanguage();
   const coverUrl = resolveMediaUrl(project.coverImage?.url);
+  const categoryLabel =
+    lang === 'en' ? t(`cat.${project.category}` as TranslationKey) : CATEGORY_LABELS[project.category];
 
   return (
     <article
@@ -113,7 +117,7 @@ export function ProjectCard({
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-electric dark:text-cyanaccent">
-            {CATEGORY_LABELS[project.category]}
+            {categoryLabel}
           </span>
           <StatusBadge status={project.status} customLabel={project.statusLabel} />
         </div>
@@ -129,7 +133,7 @@ export function ProjectCard({
         </p>
 
         <div className="mt-4 text-xs text-muted">
-          <span className="font-medium text-secondary-theme">Cadre :</span> {project.participationType}
+          <span className="font-medium text-secondary-theme">{t('projects.context')} :</span> {project.participationType}
         </div>
 
         {project.technologies.length > 0 && (
@@ -155,7 +159,7 @@ export function ProjectCard({
             to={`/projets/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric transition group-hover:gap-2.5 dark:text-cyanaccent"
           >
-            Découvrir le projet
+            {t('projects.discover')}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

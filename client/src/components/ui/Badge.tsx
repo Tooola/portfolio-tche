@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn, STATUS_META } from '../../utils/helpers';
+import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
 import type { ProjectStatus } from '../../types';
 
 export function Badge({
@@ -28,7 +29,10 @@ export function StatusBadge({
   status: ProjectStatus;
   customLabel?: string;
 }) {
+  const { lang, t } = useLanguage();
   const meta = STATUS_META[status] ?? STATUS_META.prototype;
+  const translated = t(`status.${status}` as TranslationKey);
+  const label = lang === 'en' ? translated : customLabel || meta.label;
   return (
     <span
       className={cn(
@@ -37,7 +41,7 @@ export function StatusBadge({
       )}
     >
       <span className={cn('h-1.5 w-1.5 rounded-full', meta.dotClass)} />
-      {customLabel || meta.label}
+      {label}
     </span>
   );
 }

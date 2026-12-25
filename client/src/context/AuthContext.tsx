@@ -2,12 +2,20 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { adminApi } from '../services/adminApi';
 import type { AdminUser } from '../types';
 
+export interface LoginResult {
+  requiresOtp?: boolean;
+  challengeToken?: string;
+  maskedEmail?: string;
+  admin?: AdminUser;
+}
+
 interface AuthContextValue {
   admin: AdminUser | null;
   loading: boolean;
   needsSetup: boolean;
   refreshSession: () => Promise<void>;
-  login: (email: string, password: string) => Promise<AdminUser>;
+  login: (email: string, password: string) => Promise<LoginResult>;
+  verifyOtp: (challengeToken: string, code: string) => Promise<AdminUser>;
   setup: (payload: { name: string; email: string; password: string; setupToken?: string }) => Promise<AdminUser>;
   logout: () => Promise<void>;
 }
@@ -45,8 +53,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void refreshSession();
   }, [refreshSession]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string): Promise<LoginResult> => {
     const res = await adminApi.login({ email, password });
+    if (res.data.requiresOtp) {
+      return {
+        requiresOtp: true,
+        challengeToken: res.data.challengeToken,
+        maskedEmail: res.data.maskedEmail,
+      };
+    }
+    if (res.data.admin) {
+      setAdmin(res.data.admin);
+      setNeedsSetup(false);
+    }
+    return { admin: res.data.admin };
+  };
+
+  const verifyOtp = async (challengeToken: string, code: string): Promise<AdminUser> => {
+    const res = await adminApi.verifyOtp({ challengeToken, code });
     setAdmin(res.data.admin);
     setNeedsSetup(false);
     return res.data.admin;
@@ -65,7 +89,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ admin, loading, needsSetup, refreshSession, login, setup, logout }}>
+    <AuthContext.Provider
+      value={{ admin, loading, needsSetup, refreshSession, login, verifyOtp, setup, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );

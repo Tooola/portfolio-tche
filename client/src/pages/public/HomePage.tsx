@@ -10,6 +10,7 @@ import {
   Cloud,
 } from 'lucide-react';
 import { publicApi } from '../../services/publicApi';
+import { useLanguage } from '../../context/LanguageContext';
 import { HeroCarousel } from '../../components/hero/HeroCarousel';
 import { ProjectCard } from '../../components/projects/ProjectCard';
 import { Skeleton } from '../../components/ui/Skeleton';
@@ -23,6 +24,7 @@ const EXPERTISE_ICONS: Record<string, typeof Code2> = {
 };
 
 export function HomePage() {
+  const { t } = useLanguage();
   const { data: bootstrap, isLoading } = useQuery({
     queryKey: ['public-bootstrap'],
     queryFn: publicApi.bootstrap,
@@ -51,10 +53,10 @@ export function HomePage() {
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-                Approche
+                {t('home.approachEyebrow')}
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-                Des outils concrets pour des besoins réels
+                {t('home.approachTitle')}
               </h2>
             </div>
             <div className="lg:col-span-8">
@@ -67,13 +69,13 @@ export function HomePage() {
                   to="/a-propos"
                   className="inline-flex items-center gap-1.5 text-electric transition hover:gap-2.5 dark:text-cyanaccent"
                 >
-                  Découvrir mon parcours <ArrowRight className="h-4 w-4" />
+                  {t('home.discoverJourney')} <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/competences"
                   className="inline-flex items-center gap-1.5 text-secondary-theme transition hover:text-electric dark:hover:text-cyanaccent"
                 >
-                  Voir les compétences techniques <ArrowUpRight className="h-4 w-4" />
+                  {t('home.viewSkills')} <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -86,21 +88,20 @@ export function HomePage() {
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-              Portfolio
+              {t('home.portfolioEyebrow')}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
-              Projets sélectionnés
+              {t('home.selectedProjects')}
             </h2>
             <p className="mt-2 max-w-xl text-sm text-muted sm:text-base">
-              Une sélection de réalisations déployées, missions professionnelles, prototypes et
-              projets événementiels présentés avec leurs statuts réels.
+              {t('home.selectedDesc')}
             </p>
           </div>
           <Link
             to="/projets"
             className="inline-flex items-center gap-1.5 rounded-xl border border-theme bg-[var(--bg-secondary)] px-4 py-2.5 text-sm font-medium transition hover:border-electric/50 hover:text-electric dark:hover:text-cyanaccent"
           >
-            Tous les projets
+            {t('home.allProjects')}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -124,14 +125,13 @@ export function HomePage() {
       <section className="container-page py-14 sm:py-20">
         <div className="mb-10 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-            Expertise
+            {t('home.expertiseEyebrow')}
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
-            Domaines d’intervention
+            {t('home.expertiseTitle')}
           </h2>
           <p className="mt-2 text-sm text-muted sm:text-base">
-            Une approche transversale reliant ingénierie logicielle, exploitation des données,
-            expérience utilisateur et structuration technique.
+            {t('home.expertiseDesc')}
           </p>
         </div>
 
@@ -170,15 +170,13 @@ export function HomePage() {
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyanaccent">
-                Collaboration
+                {t('home.collabEyebrow')}
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-                Un projet numérique, une mission technique ou un poste à pourvoir ?
+                {t('home.collabTitle')}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Entreprises, recruteurs et partenaires : échangeons sur vos besoins en
-                développement web, digitalisation, analyse de données ou intégration de solutions
-                intelligentes.
+                {t('home.collabDesc')}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -186,14 +184,14 @@ export function HomePage() {
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:opacity-95"
               >
-                Me contacter
+                {t('hero.contact')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/experiences"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-white/10"
               >
-                Voir mon parcours
+                {t('home.viewJourney')}
               </Link>
             </div>
           </div>

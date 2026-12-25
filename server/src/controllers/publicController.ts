@@ -11,6 +11,11 @@ import { ContactMessage } from '../models/ContactMessage.js';
 import { HeroCampaign } from '../models/HeroCampaign.js';
 import { AnalyticsVisit } from '../models/AnalyticsVisit.js';
 import { isCampaignActiveNow } from '../services/heroCampaignService.js';
+import {
+  sendContactNotificationEmail,
+  sendTelegramContactAlert,
+} from '../services/emailService.js';
+import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
@@ -190,6 +195,21 @@ export const submitContactMessage = asyncHandler(async (req: Request, res: Respo
       },
     ).catch(() => {});
   }
+
+  // Instant notification alerts (non-blocking so visitor always gets instant confirmation)
+  void (async () => {
+    const [settings, profile] = await Promise.all([
+      SiteSettings.findOne({ key: 'global' }).select('contactEmail').lean(),
+      Profile.findOne({ key: 'primary' }).select('email').lean(),
+    ]);
+    const notifyTo =
+      env.CONTACT_NOTIFY_EMAIL || settings?.contactEmail || profile?.email || '';
+
+    if (notifyTo) {
+      await sendContactNotificationEmail({ to: notifyTo, name, email, subject, message });
+    }
+    await sendTelegramContactAlert({ name, email, subject, message });
+  })().catch(() => {});
 
   res.status(201).json({
     success: true,

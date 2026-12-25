@@ -5,21 +5,23 @@ import { Menu, X, ArrowUpRight, Mail, MapPin, Linkedin, Github } from 'lucide-re
 import { useQuery } from '@tanstack/react-query';
 import { publicApi } from '../../services/publicApi';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageToggle } from './LanguageToggle';
 import { WhatsAppFloat } from './WhatsAppFloat';
 import { BrandLogo } from './BrandLogo';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
 import { useBrandOverride } from '../../context/BrandOverrideContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useAnalyticsTracker } from '../../hooks/useAnalyticsTracker';
 import { cn, resolveMediaUrl } from '../../utils/helpers';
 
-const NAV_LINKS = [
-  { to: '/', label: 'Accueil', end: true },
-  { to: '/a-propos', label: 'À propos' },
-  { to: '/competences', label: 'Compétences' },
-  { to: '/experiences', label: 'Expériences' },
-  { to: '/projets', label: 'Projets' },
-  { to: '/contact', label: 'Contact' },
+const NAV_LINKS: Array<{ to: string; key: TranslationKey; end?: boolean }> = [
+  { to: '/', key: 'nav.home', end: true },
+  { to: '/a-propos', key: 'nav.about' },
+  { to: '/competences', key: 'nav.skills' },
+  { to: '/experiences', key: 'nav.experience' },
+  { to: '/projets', key: 'nav.projects' },
+  { to: '/contact', key: 'nav.contact' },
 ];
 
 export function PublicLayout() {
@@ -27,6 +29,7 @@ export function PublicLayout() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const { applyDefaultIfUnset } = useTheme();
+  const { t } = useLanguage();
   const { logoOverride } = useBrandOverride();
 
   useAnalyticsTracker(pathname);
@@ -100,18 +103,19 @@ export function PublicLayout() {
                   )
                 }
               >
-                {link.label}
+                {t(link.key)}
               </NavLink>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <LanguageToggle />
             <ThemeToggle />
             <Link
               to="/contact"
               className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-2 text-sm font-medium text-white shadow-soft transition hover:from-[#1D4ED8] hover:to-[#0284C7] lg:inline-flex"
             >
-              Échanger
+              {t('nav.connect')}
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button
@@ -151,14 +155,14 @@ export function PublicLayout() {
                       )
                     }
                   >
-                    {link.label}
+                    {t(link.key)}
                   </NavLink>
                 ))}
                 <Link
                   to="/formation"
                   className="rounded-xl px-4 py-3 text-sm font-medium text-secondary-theme hover:bg-slate-500/10"
                 >
-                  Formation académique
+                  {t('nav.education')}
                 </Link>
               </div>
             </motion.nav>
@@ -200,24 +204,26 @@ export function PublicLayout() {
 
             <div className="md:col-span-3">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Navigation
+                {t('nav.menu')}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {[
-                  { to: '/', label: 'Accueil' },
-                  { to: '/a-propos', label: 'À propos' },
-                  { to: '/formation', label: 'Formation académique' },
-                  { to: '/competences', label: 'Compétences' },
-                  { to: '/experiences', label: 'Expériences' },
-                  { to: '/projets', label: 'Projets' },
-                  { to: '/contact', label: 'Contact' },
-                ].map((item) => (
+                {(
+                  [
+                    { to: '/', key: 'nav.home' },
+                    { to: '/a-propos', key: 'nav.about' },
+                    { to: '/formation', key: 'nav.education' },
+                    { to: '/competences', key: 'nav.skills' },
+                    { to: '/experiences', key: 'nav.experience' },
+                    { to: '/projets', key: 'nav.projects' },
+                    { to: '/contact', key: 'nav.contact' },
+                  ] as Array<{ to: string; key: TranslationKey }>
+                ).map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
                       className="text-secondary-theme transition hover:text-electric dark:hover:text-cyanaccent"
                     >
-                      {item.label}
+                      {t(item.key)}
                     </Link>
                   </li>
                 ))}
@@ -226,7 +232,7 @@ export function PublicLayout() {
 
             <div className="md:col-span-4">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Réseaux
+                {t('nav.networks')}
               </h3>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {linkedin && (
@@ -252,16 +258,14 @@ export function PublicLayout() {
                   </a>
                 )}
                 {!linkedin && !github && (
-                  <p className="text-xs text-muted">
-                    Les liens sociaux s’afficheront ici dès qu’ils seront renseignés dans le CMS.
-                  </p>
+                  <p className="text-xs text-muted">{t('nav.socialsEmpty')}</p>
                 )}
               </div>
             </div>
           </div>
 
           <div className="mt-12 border-t border-theme pt-6 text-xs text-muted">
-            <p>© {new Date().getFullYear()} {profile?.fullName || 'FAYOMI Jésutola Ezéchias'}. Tous droits réservés.</p>
+            <p>© {new Date().getFullYear()} {profile?.fullName || 'FAYOMI Jésutola Ezéchias'}. {t('nav.rights')}</p>
           </div>
         </div>
       </footer>
