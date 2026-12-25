@@ -8,6 +8,7 @@ import { publicApi } from '../../services/publicApi';
 import { Button } from '../../components/ui/Button';
 import { useToast } from '../../context/ToastContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { getVisitorId } from '../../hooks/useAnalyticsTracker';
 import { buildWhatsAppUrl } from '../../utils/helpers';
 
 const contactSchema = z.object({
@@ -60,7 +61,7 @@ export function ContactPage() {
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      await publicApi.submitContact(data);
+      await publicApi.submitContact({ ...data, visitorId: getVisitorId() });
       setSubmitted(true);
       reset();
       toast.success('Votre message a bien été enregistré.');

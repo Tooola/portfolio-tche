@@ -10,6 +10,7 @@ import { BrandLogo } from './BrandLogo';
 import { useTheme } from '../../context/ThemeContext';
 import { useBrandOverride } from '../../context/BrandOverrideContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useAnalyticsTracker } from '../../hooks/useAnalyticsTracker';
 import { cn, resolveMediaUrl } from '../../utils/helpers';
 
 const NAV_LINKS = [
@@ -27,6 +28,8 @@ export function PublicLayout() {
   const { pathname } = useLocation();
   const { applyDefaultIfUnset } = useTheme();
   const { logoOverride } = useBrandOverride();
+
+  useAnalyticsTracker(pathname);
 
   const { data: bootstrap } = useQuery({
     queryKey: ['public-bootstrap'],

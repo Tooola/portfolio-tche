@@ -67,5 +67,6 @@ export const publicApi = {
     subject: string;
     message: string;
     website?: string;
+    visitorId?: string;
   }) => apiRequest<ApiResponse<{ id: string }>>('/contact', { method: 'POST', body: data }),
 };

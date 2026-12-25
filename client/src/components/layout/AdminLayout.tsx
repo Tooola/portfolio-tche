@@ -11,6 +11,7 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
+  BarChart3,
   LogOut,
   ExternalLink,
   Menu,
@@ -25,6 +26,7 @@ import { cn } from '../../utils/helpers';
 
 const ADMIN_NAV = [
   { to: '/admin', label: 'Tableau de bord', icon: LayoutDashboard, end: true },
+  { to: '/admin/analytics', label: 'Statistiques', icon: BarChart3 },
   { to: '/admin/campaigns', label: 'Bannières & Fêtes', icon: Sparkles },
   { to: '/admin/projects', label: 'Projets', icon: FolderKanban },
   { to: '/admin/experiences', label: 'Expériences', icon: Briefcase },

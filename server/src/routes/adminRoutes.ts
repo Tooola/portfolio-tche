@@ -51,6 +51,10 @@ import {
   adminUpdateHeroCampaign,
 } from '../controllers/heroCampaignController.js';
 import {
+  adminClearAnalytics,
+  adminGetAnalytics,
+} from '../controllers/analyticsController.js';
+import {
   educationSchema,
   experienceSchema,
   heroCampaignSchema,
@@ -127,5 +131,9 @@ router.patch('/hero-campaigns/:id/toggle', adminToggleHeroCampaign);
 router.post('/hero-campaigns/:id/publish-now', adminPublishHeroCampaignNow);
 router.post('/hero-campaigns/:id/duplicate', adminDuplicateHeroCampaign);
 router.delete('/hero-campaigns/:id', adminDeleteHeroCampaign);
+
+// Visitor Analytics
+router.get('/analytics', adminGetAnalytics);
+router.delete('/analytics', adminClearAnalytics);
 
 export default router;

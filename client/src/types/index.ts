@@ -223,6 +223,51 @@ export interface HeroCarouselConfig {
   timeZone: string;
 }
 
+export interface AnalyticsVisitItem {
+  _id: string;
+  visitorId: string;
+  sessionId: string;
+  path: string;
+  pageTitle: string;
+  referrerSource: string;
+  deviceType: 'mobile' | 'tablet' | 'desktop';
+  os: string;
+  browser: string;
+  language: string;
+  screenWidth?: number;
+  screenHeight?: number;
+  country: string;
+  region: string;
+  city: string;
+  timezone: string;
+  durationSeconds: number;
+  identifiedName?: string;
+  identifiedEmail?: string;
+  createdAt: string;
+  lastSeenAt: string;
+}
+
+export interface AnalyticsResponse {
+  range: string;
+  summary: {
+    totalViews: number;
+    uniqueVisitors: number;
+    activeNow: number;
+    identifiedVisitors: number;
+    avgDurationSeconds: number;
+    totalDurationSeconds: number;
+  };
+  topPages: Array<{ path: string; views: number; avgDurationSeconds: number }>;
+  devices: Array<{ label: string; count: number }>;
+  browsers: Array<{ label: string; count: number }>;
+  operatingSystems: Array<{ label: string; count: number }>;
+  countries: Array<{ label: string; count: number }>;
+  cities: Array<{ city: string; country: string; count: number }>;
+  referrers: Array<{ label: string; count: number }>;
+  dailySeries: Array<{ date: string; views: number; uniqueVisitors: number }>;
+  recentVisits: AnalyticsVisitItem[];
+}
+
 export type MessageStatus = 'unread' | 'read' | 'archived';
 
 export interface ContactMessage {

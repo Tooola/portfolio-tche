@@ -9,6 +9,7 @@ import { Profile } from '../models/Profile.js';
 import { SiteSettings } from '../models/SiteSettings.js';
 import { ContactMessage } from '../models/ContactMessage.js';
 import { HeroCampaign } from '../models/HeroCampaign.js';
+import { AnalyticsVisit } from '../models/AnalyticsVisit.js';
 import { isCampaignActiveNow } from '../services/heroCampaignService.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -143,12 +144,13 @@ export const getPublicBootstrap = asyncHandler(async (_req: Request, res: Respon
 });
 
 export const submitContactMessage = asyncHandler(async (req: Request, res: Response) => {
-  const { name, email, subject, message, website } = req.body as {
+  const { name, email, subject, message, website, visitorId } = req.body as {
     name: string;
     email: string;
     subject: string;
     message: string;
     website?: string;
+    visitorId?: string;
   };
 
   // Honeypot anti-spam trap
@@ -174,6 +176,20 @@ export const submitContactMessage = asyncHandler(async (req: Request, res: Respo
     ipHash,
     userAgent: String(req.headers['user-agent'] || '').slice(0, 300),
   });
+
+  // Voluntary identity link: associate name & email ONLY because the visitor explicitly submitted the contact form
+  if (visitorId && visitorId.trim().length >= 4) {
+    await AnalyticsVisit.updateMany(
+      { visitorId: visitorId.trim() },
+      {
+        $set: {
+          identifiedName: name,
+          identifiedEmail: email,
+          contactMessageId: created._id,
+        },
+      },
+    ).catch(() => {});
+  }
 
   res.status(201).json({
     success: true,

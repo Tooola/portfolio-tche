@@ -2,6 +2,7 @@ import { apiRequest } from './api';
 import type { ApiResponse } from './publicApi';
 import type {
   AdminUser,
+  AnalyticsResponse,
   ContactMessage,
   DashboardStats,
   Education,
@@ -225,6 +226,17 @@ export const adminApi = {
 
   deleteHeroCampaign: (id: string) =>
     apiRequest<ApiResponse<null>>(`/admin/hero-campaigns/${id}`, {
+      method: 'DELETE',
+    }),
+
+  // Visitor Analytics
+  getAnalytics: (range: '24h' | '7d' | '30d' | 'all' = '7d') =>
+    apiRequest<ApiResponse<AnalyticsResponse>>(`/admin/analytics?range=${range}`).then(
+      (r) => r.data,
+    ),
+
+  clearAnalytics: () =>
+    apiRequest<ApiResponse<null>>('/admin/analytics', {
       method: 'DELETE',
     }),
 };

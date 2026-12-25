@@ -128,3 +128,14 @@ export function normalizeOptionalUrl(raw?: string | null): string {
   if (/^https?:\/\//i.test(value) || value.startsWith('/')) return value;
   return `https://${value}`;
 }
+
+export function formatDurationFr(seconds?: number): string {
+  const s = Math.max(0, Math.round(seconds || 0));
+  if (s < 60) return `${s}s`;
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  if (mins < 60) return `${mins}m ${String(rem).padStart(2, '0')}s`;
+  const hours = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return `${hours}h ${String(remMins).padStart(2, '0')}m`;
+}

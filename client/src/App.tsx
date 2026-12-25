@@ -26,6 +26,7 @@ import { AdminSetupPage } from './pages/admin/AdminSetupPage';
 import { AdminForgotPasswordPage } from './pages/admin/AdminForgotPasswordPage';
 import { AdminResetPasswordPage } from './pages/admin/AdminResetPasswordPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
 import { AdminCampaignsPage } from './pages/admin/AdminCampaignsPage';
 import { AdminProjectsPage } from './pages/admin/AdminProjectsPage';
 import { AdminProjectEditorPage } from './pages/admin/AdminProjectEditorPage';
@@ -79,6 +80,7 @@ export default function App() {
                     <Route element={<ProtectedAdminRoute />}>
                       <Route path="/admin" element={<AdminLayout />}>
                         <Route index element={<AdminDashboardPage />} />
+                        <Route path="analytics" element={<AdminAnalyticsPage />} />
                         <Route path="campaigns" element={<AdminCampaignsPage />} />
                         <Route path="projects" element={<AdminProjectsPage />} />
                         <Route path="projects/:id" element={<AdminProjectEditorPage />} />

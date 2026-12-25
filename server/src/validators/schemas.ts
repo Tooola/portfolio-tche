@@ -222,6 +222,19 @@ export const contactMessageSchema = z.object({
     .min(10, 'Votre message doit contenir au moins 10 caractères')
     .max(5000),
   website: z.string().max(0, 'Requête invalide').optional().default(''),
+  visitorId: z.string().trim().max(100).optional().default(''),
+});
+
+export const analyticsPageviewSchema = z.object({
+  visitorId: z.string().trim().min(4).max(100),
+  sessionId: z.string().trim().min(4).max(100),
+  path: z.string().trim().min(1).max(300),
+  pageTitle: z.string().trim().max(200).optional().default(''),
+  referrer: z.string().trim().max(500).optional().default(''),
+  language: z.string().trim().max(20).optional().default(''),
+  screenWidth: z.coerce.number().int().min(0).max(10000).optional(),
+  screenHeight: z.coerce.number().int().min(0).max(10000).optional(),
+  timezone: z.string().trim().max(60).optional().default(''),
 });
 
 export const messageStatusSchema = z.object({
