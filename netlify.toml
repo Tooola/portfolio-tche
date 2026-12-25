@@ -7,24 +7,24 @@
 [build.environment]
   NODE_VERSION = "20"
   VITE_API_URL = "/api"
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_URL,VITE_SITE_URL"
 
-# Remplacez https://fayomi-portfolio-api.onrender.com par l'URL réelle de votre service Render !
-# Grâce à ce proxy first-party, les cookies HTTP-only du CMS fonctionnent sur tous les navigateurs (Safari, Chrome, mobile).
+# Proxy first-party vers l'API Render : les cookies HTTP-only du CMS fonctionnent sur tous les navigateurs (Safari, Chrome, mobile).
 [[redirects]]
   from = "/api/*"
-  to = "https://fayomi-portfolio-api.onrender.com/api/:splat"
+  to = "https://portfolio-tche.onrender.com/api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/sitemap.xml"
-  to = "https://fayomi-portfolio-api.onrender.com/sitemap.xml"
+  to = "https://portfolio-tche.onrender.com/sitemap.xml"
   status = 200
   force = true
 
 [[redirects]]
   from = "/robots.txt"
-  to = "https://fayomi-portfolio-api.onrender.com/robots.txt"
+  to = "https://portfolio-tche.onrender.com/robots.txt"
   status = 200
   force = true
 
