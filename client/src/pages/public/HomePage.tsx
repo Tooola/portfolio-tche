@@ -47,7 +47,7 @@ export function HomePage() {
 
       {/* EDITORIAL INTRO */}
       <section className="container-page py-16 sm:py-20">
-        <div className="surface-card rounded-3xl p-8 sm:p-12">
+        <div className="surface-card rounded-3xl p-6 sm:p-12">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
@@ -163,7 +163,7 @@ export function HomePage() {
 
       {/* CONTACT CTA */}
       <section className="container-page pt-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#071426] via-[#0B1E3A] to-[#05080F] px-8 py-14 text-slate-100 shadow-card sm:px-14 sm:py-16">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#071426] via-[#0B1E3A] to-[#05080F] px-6 py-10 text-slate-100 shadow-card sm:px-14 sm:py-16">
           <div className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-45" />
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#2563EB]/25 blur-3xl" />
 

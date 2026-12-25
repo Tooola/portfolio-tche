@@ -33,6 +33,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
@@ -121,6 +122,14 @@
     linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

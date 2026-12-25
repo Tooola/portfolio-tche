@@ -46,7 +46,7 @@ export function Modal({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center p-2 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -64,25 +64,25 @@ export function Modal({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.2 }}
             className={cn(
-              'surface-elevated relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl shadow-card',
+              'surface-elevated relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl shadow-card sm:max-h-[90vh]',
               widths[maxWidth],
             )}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-theme px-6 py-4">
-              <div>
-                <h2 className="text-lg font-semibold">{title}</h2>
-                {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+            <div className="flex items-start justify-between gap-3 border-b border-theme px-4 py-3.5 sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <h2 className="truncate text-base font-semibold sm:text-lg">{title}</h2>
+                {description && <p className="mt-1 text-xs text-muted sm:text-sm">{description}</p>}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="rounded-lg p-1.5 text-muted transition hover:bg-slate-500/10 hover:text-inherit"
+                className="shrink-0 rounded-lg p-1.5 text-muted transition hover:bg-slate-500/10 hover:text-inherit"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="overflow-y-auto px-6 py-5">{children}</div>
+            <div className="overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
           </motion.div>
         </div>
       )}

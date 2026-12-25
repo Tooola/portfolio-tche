@@ -85,7 +85,12 @@ export function HeroCarousel({
   const showAvailability = (settings?.availabilityEnabled ?? true) && profile?.availability?.label;
 
   const renderDefaultSlide = () => (
-    <div className="container-page relative py-16 sm:py-24 lg:py-28">
+    <div
+      className={cn(
+        'container-page relative pt-12 sm:pt-20 lg:py-28',
+        slides.length > 1 ? 'pb-20 sm:pb-24' : 'pb-14 sm:pb-24',
+      )}
+    >
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           {showAvailability && (
@@ -130,10 +135,10 @@ export function HeroCarousel({
             </div>
           )}
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               to="/projets"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-[#1D4ED8] hover:to-[#0284C7] sm:w-auto"
             >
               Découvrir mes projets
               <ArrowRight className="h-4 w-4" />
@@ -141,7 +146,7 @@ export function HeroCarousel({
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-theme bg-[var(--bg-secondary)] px-6 py-3 text-sm font-semibold transition hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-theme bg-[var(--bg-secondary)] px-6 py-3 text-sm font-semibold transition hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent sm:w-auto"
             >
               Me contacter
             </Link>
@@ -152,7 +157,7 @@ export function HeroCarousel({
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-secondary-theme transition hover:bg-slate-500/10 hover:text-[var(--text-primary)]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-secondary-theme transition hover:bg-slate-500/10 hover:text-[var(--text-primary)] sm:w-auto"
               >
                 <Download className="h-4 w-4" />
                 Télécharger mon CV
@@ -160,7 +165,7 @@ export function HeroCarousel({
             ) : (
               <Link
                 to="/a-propos"
-                className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-muted transition hover:text-electric dark:hover:text-cyanaccent"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-muted transition hover:text-electric dark:hover:text-cyanaccent sm:w-auto"
               >
                 <Download className="h-4 w-4" />
                 CV (via CMS)
@@ -259,7 +264,12 @@ export function HeroCarousel({
         />
         <HeroAmbientEffect effect={campaign.visualEffect} accentColor={accent} />
 
-        <div className="container-page relative py-16 sm:py-24 lg:py-28">
+        <div
+          className={cn(
+            'container-page relative pt-12 sm:pt-20 lg:py-28',
+            slides.length > 1 ? 'pb-20 sm:pb-24' : 'pb-14 sm:pb-24',
+          )}
+        >
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               {campaign.badgeLabel && (
@@ -288,14 +298,14 @@ export function HeroCarousel({
                 {campaign.subtitle || profile?.headline}
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
                 {campaign.ctaLabel && campaign.ctaUrl ? (
                   isExternalCta ? (
                     <a
                       href={campaign.ctaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:opacity-90"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:opacity-90 sm:w-auto"
                       style={{ backgroundColor: accent }}
                     >
                       {campaign.ctaLabel}
@@ -304,7 +314,7 @@ export function HeroCarousel({
                   ) : (
                     <Link
                       to={campaign.ctaUrl}
-                      className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:opacity-90"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:opacity-90 sm:w-auto"
                       style={{ backgroundColor: accent }}
                     >
                       {campaign.ctaLabel}
@@ -314,7 +324,7 @@ export function HeroCarousel({
                 ) : (
                   <Link
                     to="/projets"
-                    className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:opacity-90"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:opacity-90 sm:w-auto"
                     style={{ backgroundColor: accent }}
                   >
                     Découvrir mes projets
@@ -328,14 +338,14 @@ export function HeroCarousel({
                       href={campaign.secondaryCtaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
                     >
                       {campaign.secondaryCtaLabel}
                     </a>
                   ) : (
                     <Link
                       to={campaign.secondaryCtaUrl}
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
                     >
                       {campaign.secondaryCtaLabel}
                     </Link>
@@ -343,7 +353,7 @@ export function HeroCarousel({
                 ) : (
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
                   >
                     Me contacter
                   </Link>

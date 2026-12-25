@@ -38,8 +38,8 @@ export function BrandLogo({
         </span>
       )}
 
-      <span className="leading-tight">
-        <span className="block font-display text-base font-extrabold tracking-[0.06em] sm:text-lg">
+      <span className="min-w-0 leading-tight">
+        <span className="block max-w-[145px] truncate font-display text-base font-extrabold tracking-[0.06em] sm:max-w-none sm:text-lg">
           {brandName}
         </span>
         {subtitle && (

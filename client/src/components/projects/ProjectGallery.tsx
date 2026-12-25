@@ -59,7 +59,7 @@ export function ProjectGallery({ images, projectTitle }: { images: MediaRef[]; p
                   e.stopPropagation();
                   setActiveIndex((activeIndex - 1 + images.length) % images.length);
                 }}
-                className="absolute left-4 rounded-full border border-white/20 bg-white/10 p-2.5 text-white hover:bg-white/20"
+                className="absolute bottom-6 left-1/2 z-10 -translate-x-14 rounded-full border border-white/25 bg-black/60 p-2.5 text-white backdrop-blur-sm hover:bg-white/20 sm:bottom-auto sm:left-4 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2"
                 aria-label="Image précédente"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -70,7 +70,7 @@ export function ProjectGallery({ images, projectTitle }: { images: MediaRef[]; p
                   e.stopPropagation();
                   setActiveIndex((activeIndex + 1) % images.length);
                 }}
-                className="absolute right-4 rounded-full border border-white/20 bg-white/10 p-2.5 text-white hover:bg-white/20"
+                className="absolute bottom-6 right-1/2 z-10 translate-x-14 rounded-full border border-white/25 bg-black/60 p-2.5 text-white backdrop-blur-sm hover:bg-white/20 sm:bottom-auto sm:right-4 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2"
                 aria-label="Image suivante"
               >
                 <ChevronRight className="h-5 w-5" />

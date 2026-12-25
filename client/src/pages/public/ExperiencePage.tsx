@@ -45,13 +45,13 @@ export function ExperiencePage() {
             description="Les expériences professionnelles apparaîtront ici dès leur publication depuis le CMS."
           />
         ) : (
-          <div className="relative space-y-7 border-l border-theme pl-6 sm:pl-8">
+          <div className="relative ml-3 space-y-6 border-l border-theme pl-7 sm:ml-4 sm:space-y-7 sm:pl-9">
             {items.map((exp) => (
               <article
                 key={exp._id}
-                className="surface-card relative rounded-2xl p-6 transition hover:border-electric/35 sm:p-8"
+                className="surface-card relative rounded-2xl p-5 transition hover:border-electric/35 sm:p-8"
               >
-                <span className="absolute -left-[2.1rem] top-8 flex h-7 w-7 items-center justify-center rounded-full border border-theme bg-[var(--bg-primary)] text-electric dark:text-cyanaccent sm:-left-[2.6rem]">
+                <span className="absolute -left-[2.65rem] top-6 flex h-7 w-7 items-center justify-center rounded-full border border-theme bg-[var(--bg-primary)] text-electric dark:text-cyanaccent sm:-left-[3.15rem] sm:top-8">
                   <Briefcase className="h-3.5 w-3.5" />
                 </span>
 

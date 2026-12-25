@@ -138,17 +138,18 @@ export function AdminLayout() {
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-theme bg-[var(--bg-primary)]/90 px-4 backdrop-blur-md sm:px-8">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-theme bg-[var(--bg-secondary)] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-theme bg-[var(--bg-secondary)] lg:hidden"
               aria-label="Ouvrir le menu"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <div className="text-sm font-medium text-muted">
-              Administration · <span className="text-[var(--text-primary)]">{admin?.name}</span>
+            <div className="truncate text-xs font-medium text-muted sm:text-sm">
+              <span className="hidden sm:inline">Administration · </span>
+              <span className="text-[var(--text-primary)]">{admin?.name}</span>
             </div>
           </div>
 

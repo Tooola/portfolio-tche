@@ -15,7 +15,7 @@ export function OpenAIArchitectureDiagram({ layers }: { layers: ArchitectureLaye
   if (!layers || layers.length === 0) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-theme bg-[#071426] p-6 text-slate-100 sm:p-8">
+    <div className="relative overflow-hidden rounded-2xl border border-theme bg-[#071426] p-4 text-slate-100 sm:p-8">
       <div className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-50" />
       <div className="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-[#2563EB]/20 blur-3xl" />
 

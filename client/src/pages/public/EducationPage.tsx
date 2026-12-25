@@ -44,15 +44,15 @@ export function EducationPage() {
             description="Les formations académiques et certifications apparaîtront ici dès leur publication depuis le CMS."
           />
         ) : (
-          <div className="relative space-y-6 border-l border-theme pl-6 sm:pl-8">
+          <div className="relative ml-3 space-y-6 border-l border-theme pl-7 sm:ml-4 sm:pl-9">
             {items.map((item) => {
               const Icon = item.category === 'diploma' ? GraduationCap : Award;
               return (
                 <article
                   key={item._id}
-                  className="surface-card relative rounded-2xl p-6 transition hover:border-electric/35 sm:p-7"
+                  className="surface-card relative rounded-2xl p-5 transition hover:border-electric/35 sm:p-7"
                 >
-                  <span className="absolute -left-[2.1rem] top-7 flex h-7 w-7 items-center justify-center rounded-full border border-theme bg-[var(--bg-primary)] text-electric dark:text-cyanaccent sm:-left-[2.6rem]">
+                  <span className="absolute -left-[2.65rem] top-6 flex h-7 w-7 items-center justify-center rounded-full border border-theme bg-[var(--bg-primary)] text-electric dark:text-cyanaccent sm:-left-[3.15rem] sm:top-7">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
 

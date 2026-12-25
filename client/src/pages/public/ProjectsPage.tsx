@@ -66,7 +66,7 @@ export function ProjectsPage() {
       {/* Filters */}
       <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="no-scrollbar -mx-5 flex flex-nowrap items-center gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           role="tablist"
           aria-label="Filtrer les projets par catégorie"
         >
@@ -80,7 +80,7 @@ export function ProjectsPage() {
                 aria-selected={active}
                 onClick={() => setCategory(cat.value)}
                 className={cn(
-                  'rounded-xl border px-3.5 py-2 text-xs font-medium transition sm:text-sm',
+                  'shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-medium transition sm:text-sm',
                   active
                     ? 'border-electric bg-electric text-white shadow-soft'
                     : 'border-theme bg-[var(--bg-secondary)] text-secondary-theme hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent',
