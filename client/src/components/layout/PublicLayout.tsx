@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Lock, Mail, MapPin, Linkedin, Github } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Mail, MapPin, Linkedin, Github } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { publicApi } from '../../services/publicApi';
 import { ThemeToggle } from './ThemeToggle';
@@ -226,7 +226,7 @@ export function PublicLayout() {
 
             <div className="md:col-span-4">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Réseaux & Administration
+                Réseaux
               </h3>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {linkedin && (
@@ -256,15 +256,6 @@ export function PublicLayout() {
                     Les liens sociaux s’afficheront ici dès qu’ils seront renseignés dans le CMS.
                   </p>
                 )}
-              </div>
-              <div className="mt-6">
-                <Link
-                  to="/admin"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition hover:text-electric dark:hover:text-cyanaccent"
-                >
-                  <Lock className="h-3.5 w-3.5" />
-                  Espace d’administration CMS
-                </Link>
               </div>
             </div>
           </div>
