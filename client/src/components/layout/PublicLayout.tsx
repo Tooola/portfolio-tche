@@ -13,6 +13,7 @@ import { useLanguage, type TranslationKey } from '../../context/LanguageContext'
 import { useBrandOverride } from '../../context/BrandOverrideContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useAnalyticsTracker } from '../../hooks/useAnalyticsTracker';
+import { localizeProfile, localizeSettings } from '../../utils/i18nContent';
 import { cn, resolveMediaUrl } from '../../utils/helpers';
 
 const NAV_LINKS: Array<{ to: string; key: TranslationKey; end?: boolean }> = [
@@ -29,7 +30,7 @@ export function PublicLayout() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const { applyDefaultIfUnset } = useTheme();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { logoOverride } = useBrandOverride();
 
   useAnalyticsTracker(pathname);
@@ -40,8 +41,8 @@ export function PublicLayout() {
     staleTime: 60_000,
   });
 
-  const profile = bootstrap?.profile ?? null;
-  const settings = bootstrap?.settings ?? null;
+  const profile = localizeProfile(bootstrap?.profile ?? null, lang);
+  const settings = localizeSettings(bootstrap?.settings ?? null, lang);
 
   useEffect(() => {
     if (settings?.defaultTheme) {

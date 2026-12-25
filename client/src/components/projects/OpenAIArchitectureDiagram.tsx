@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, Database, Cpu, ShieldCheck, Monitor } from 'lucide-react';
 import type { ArchitectureLayer } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 import { cn } from '../../utils/helpers';
 
 const LAYER_ICONS = [Monitor, ShieldCheck, Cpu, Database];
@@ -12,6 +13,7 @@ const ACCENT_STYLES: Record<string, string> = {
 };
 
 export function OpenAIArchitectureDiagram({ layers }: { layers: ArchitectureLayer[] }) {
+  const { lang } = useLanguage();
   if (!layers || layers.length === 0) return null;
 
   return (
@@ -22,14 +24,16 @@ export function OpenAIArchitectureDiagram({ layers }: { layers: ArchitectureLaye
       <div className="relative mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyanaccent">
-            Schéma d’architecture logique
+            {lang === 'en' ? 'Logical Architecture Diagram' : 'Schéma d’architecture logique'}
           </p>
           <h3 className="mt-1 font-display text-xl font-bold text-white">
-            Flux de traitement analytique & orchestration IA
+            {lang === 'en'
+              ? 'Analytics processing & AI orchestration flow'
+              : 'Flux de traitement analytique & orchestration IA'}
           </h3>
         </div>
         <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-slate-300">
-          Architecture découplée REST
+          {lang === 'en' ? 'Decoupled REST architecture' : 'Architecture découplée REST'}
         </span>
       </div>
 

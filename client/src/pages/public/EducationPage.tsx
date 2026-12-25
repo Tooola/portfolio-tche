@@ -4,31 +4,48 @@ import { publicApi } from '../../services/publicApi';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useLanguage } from '../../context/LanguageContext';
+import { localizeEducation } from '../../utils/i18nContent';
 import { EDUCATION_CATEGORY_LABELS } from '../../utils/helpers';
 
+const EDUCATION_CATEGORY_EN = {
+  diploma: 'Degree',
+  certification: 'Certification',
+  attestation: 'Certificate',
+  seminar: 'Seminar',
+  training: 'Additional Training',
+} as const;
+
 export function EducationPage() {
+  const { lang, t } = useLanguage();
   useDocumentMeta({
-    title: 'Formation académique — FAYOMI Jésutola Ezéchias',
-    description: 'Parcours académique, formations complémentaires et certifications vérifiées.',
+    title:
+      lang === 'en'
+        ? 'Education — FAYOMI Jésutola Ezéchias'
+        : 'Formation académique — FAYOMI Jésutola Ezéchias',
+    description:
+      lang === 'en'
+        ? 'Academic background, additional training, and verified certifications.'
+        : 'Parcours académique, formations complémentaires et certifications vérifiées.',
   });
 
-  const { data: items, isLoading } = useQuery({
+  const { data: rawItems, isLoading } = useQuery({
     queryKey: ['public-education'],
     queryFn: publicApi.getEducation,
   });
+  const items = rawItems?.map((item) => localizeEducation(item, lang));
 
   return (
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-          Parcours académique
+          {t('edu.eyebrow')}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-          Formation & certifications
+          {t('edu.title')}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-secondary-theme">
-          Seules les formations réelles sont présentées ici. Les formations complémentaires,
-          certifications, attestations et séminaires sont ajoutés directement depuis le CMS.
+          {t('edu.subtitle')}
         </p>
       </div>
 
@@ -58,7 +75,9 @@ export function EducationPage() {
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full border border-theme bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-electric dark:text-cyanaccent">
-                      {EDUCATION_CATEGORY_LABELS[item.category]}
+                      {lang === 'en'
+                        ? EDUCATION_CATEGORY_EN[item.category]
+                        : EDUCATION_CATEGORY_LABELS[item.category]}
                     </span>
                     {item.period && (
                       <span className="text-xs font-medium text-muted">{item.period}</span>

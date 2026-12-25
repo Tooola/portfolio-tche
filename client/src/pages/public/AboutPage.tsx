@@ -3,21 +3,30 @@ import { useQuery } from '@tanstack/react-query';
 import { Download, MapPin, Flag, ArrowRight, UserRound, BookOpen, Compass } from 'lucide-react';
 import { publicApi } from '../../services/publicApi';
 import { Skeleton } from '../../components/ui/Skeleton';
+import { useLanguage } from '../../context/LanguageContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { localizeProfile } from '../../utils/i18nContent';
 import { resolveMediaUrl } from '../../utils/helpers';
 
 export function AboutPage() {
+  const { lang, t } = useLanguage();
   useDocumentMeta({
-    title: 'À propos — FAYOMI Jésutola Ezéchias',
+    title:
+      lang === 'en'
+        ? 'About — FAYOMI Jésutola Ezéchias'
+        : 'À propos — FAYOMI Jésutola Ezéchias',
     description:
-      "Parcours, vision professionnelle et engagement pédagogique de FAYOMI Jésutola Ezéchias, développeur de solutions numériques basé au Bénin.",
+      lang === 'en'
+        ? 'Background, professional vision, and teaching involvement of FAYOMI Jésutola Ezéchias.'
+        : "Parcours, vision professionnelle et engagement pédagogique de FAYOMI Jésutola Ezéchias, développeur de solutions numériques basé au Bénin.",
   });
 
-  const { data: profile, isLoading } = useQuery({
+  const { data: rawProfile, isLoading } = useQuery({
     queryKey: ['public-profile'],
     queryFn: publicApi.getProfile,
     staleTime: 60_000,
   });
+  const profile = localizeProfile(rawProfile, lang);
 
   if (isLoading) {
     return (
@@ -35,7 +44,7 @@ export function AboutPage() {
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-          À propos
+          {t('about.eyebrow')}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
           {profile?.fullName || 'FAYOMI Jésutola Ezéchias'}
@@ -72,16 +81,16 @@ export function AboutPage() {
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 text-muted">
                 <MapPin className="h-4 w-4 text-electric dark:text-cyanaccent" />
-                Localisation
+                {t('about.location')}
               </span>
-              <span className="font-medium">{profile?.location || 'Bénin'}</span>
+              <span className="font-medium">{profile?.location || (lang === 'en' ? 'Benin' : 'Bénin')}</span>
             </div>
             <div className="flex items-center justify-between border-t border-theme pt-3">
               <span className="inline-flex items-center gap-2 text-muted">
                 <Flag className="h-4 w-4 text-electric dark:text-cyanaccent" />
-                Nationalité
+                {t('about.nationality')}
               </span>
-              <span className="font-medium">{profile?.nationality || 'Béninoise'}</span>
+              <span className="font-medium">{profile?.nationality || (lang === 'en' ? 'Beninese' : 'Béninoise')}</span>
             </div>
 
             <div className="pt-3">
@@ -94,11 +103,11 @@ export function AboutPage() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
                 >
                   <Download className="h-4 w-4" />
-                  Télécharger mon CV (PDF)
+                  {t('about.downloadCv')}
                 </a>
               ) : (
                 <div className="rounded-xl border border-dashed border-theme px-4 py-3 text-center text-xs text-muted">
-                  CV PDF disponible dès import dans le CMS.
+                  {t('about.cvSoon')}
                 </div>
               )}
             </div>
@@ -107,7 +116,7 @@ export function AboutPage() {
 
         <div className="lg:col-span-8 space-y-8">
           <section className="surface-card rounded-3xl p-7 sm:p-9 space-y-5">
-            <h2 className="font-display text-2xl font-bold">Parcours & orientation</h2>
+            <h2 className="font-display text-2xl font-bold">{t('about.journeyHeading')}</h2>
             {(profile?.biography ?? []).map((paragraph, i) => (
               <p key={i} className="text-base leading-relaxed text-secondary-theme">
                 {paragraph}
@@ -120,7 +129,7 @@ export function AboutPage() {
               <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-electric dark:text-cyanaccent">
                 <Compass className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-bold">Vision professionnelle</h3>
+              <h3 className="font-display text-lg font-bold">{t('about.visionHeading')}</h3>
               <p className="mt-3 text-sm leading-relaxed text-secondary-theme">
                 {profile?.vision}
               </p>
@@ -130,7 +139,7 @@ export function AboutPage() {
               <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-electric dark:text-cyanaccent">
                 <BookOpen className="h-5 w-5" />
               </div>
-              <h3 className="font-display text-lg font-bold">Transmission & jurys</h3>
+              <h3 className="font-display text-lg font-bold">{t('about.pedagogyHeading')}</h3>
               <p className="mt-3 text-sm leading-relaxed text-secondary-theme">
                 {profile?.pedagogySummary}
               </p>
@@ -142,21 +151,21 @@ export function AboutPage() {
               to="/formation"
               className="inline-flex items-center gap-2 rounded-xl border border-theme bg-[var(--bg-secondary)] px-5 py-3 text-sm font-semibold transition hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent"
             >
-              Formation académique
+              {t('about.educationBtn')}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/experiences"
               className="inline-flex items-center gap-2 rounded-xl border border-theme bg-[var(--bg-secondary)] px-5 py-3 text-sm font-semibold transition hover:border-electric/45 hover:text-electric dark:hover:text-cyanaccent"
             >
-              Expériences professionnelles
+              {t('about.experienceBtn')}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/projets"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
             >
-              Explorer le portfolio
+              {t('about.portfolioBtn')}
             </Link>
           </div>
         </div>

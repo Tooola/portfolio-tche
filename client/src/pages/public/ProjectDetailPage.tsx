@@ -18,10 +18,13 @@ import { ProjectCard, ProjectVisualFallback } from '../../components/projects/Pr
 import { OpenAIArchitectureDiagram } from '../../components/projects/OpenAIArchitectureDiagram';
 import { ProjectGallery } from '../../components/projects/ProjectGallery';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
+import { localizeProject } from '../../utils/i18nContent';
 import { CATEGORY_LABELS, resolveMediaUrl } from '../../utils/helpers';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
+  const { lang, t } = useLanguage();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-project', slug],
@@ -29,8 +32,8 @@ export function ProjectDetailPage() {
     enabled: Boolean(slug),
   });
 
-  const project = data?.project;
-  const related = data?.related ?? [];
+  const project = data?.project ? localizeProject(data.project, lang) : undefined;
+  const related = (data?.related ?? []).map((p) => localizeProject(p, lang));
 
   useDocumentMeta({
     title: project ? `${project.title} — Portfolio FAYOMI` : 'Projet — Portfolio FAYOMI',
@@ -75,7 +78,7 @@ export function ProjectDetailPage() {
         className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-electric dark:hover:text-cyanaccent"
       >
         <ArrowLeft className="h-4 w-4" />
-        Retour au portfolio
+        {t('projects.back')}
       </Link>
 
       {/* HEADER */}
@@ -83,12 +86,14 @@ export function ProjectDetailPage() {
         <div className="lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-theme bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-electric dark:text-cyanaccent">
-              {CATEGORY_LABELS[project.category]}
+              {lang === 'en'
+                ? t(`cat.${project.category}` as TranslationKey)
+                : CATEGORY_LABELS[project.category]}
             </span>
             <StatusBadge status={project.status} customLabel={project.statusLabel} />
             {project.isCaseStudy && (
               <span className="rounded-full border border-cyanaccent/30 bg-cyanaccent/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-cyanaccent">
-                Étude de cas technique
+                {t('projects.caseStudyBadge')}
               </span>
             )}
           </div>
@@ -127,7 +132,7 @@ export function ProjectDetailPage() {
           )}
           {!project.demoUrl && !project.githubUrl && (
             <span className="rounded-xl border border-dashed border-theme px-4 py-2.5 text-xs text-muted">
-              Liens externes non publiés
+              {t('projects.noExternalLinks')}
             </span>
           )}
         </div>
@@ -169,22 +174,26 @@ export function ProjectDetailPage() {
       {/* METADATA STRIP */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="surface-card rounded-2xl p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Statut</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            {t('projects.status')}
+          </p>
           <div className="mt-2">
             <StatusBadge status={project.status} customLabel={project.statusLabel} />
           </div>
         </div>
         <div className="surface-card rounded-2xl p-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-            Participation
+            {t('projects.participation')}
           </p>
           <p className="mt-2 text-sm font-semibold">{project.participationType}</p>
         </div>
         <div className="surface-card rounded-2xl p-5 sm:col-span-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-            Mon rôle
+            {t('projects.role')}
           </p>
-          <p className="mt-2 text-sm font-semibold">{project.role || 'Non précisé'}</p>
+          <p className="mt-2 text-sm font-semibold">
+            {project.role || t('projects.roleUnspecified')}
+          </p>
         </div>
       </div>
 
@@ -193,7 +202,7 @@ export function ProjectDetailPage() {
         <div className="lg:col-span-8 space-y-10">
           {project.fullDescription && (
             <section>
-              <h2 className="font-display text-2xl font-bold">Présentation détaillée</h2>
+              <h2 className="font-display text-2xl font-bold">{t('projects.fullPresentation')}</h2>
               <RichTextView content={project.fullDescription} className="mt-4 text-base" />
             </section>
           )}
@@ -201,7 +210,7 @@ export function ProjectDetailPage() {
           {/* Architecture diagram if present (e.g. OpenAI Analytics) */}
           {project.architectureLayers && project.architectureLayers.length > 0 && (
             <section>
-              <h2 className="mb-4 font-display text-2xl font-bold">Architecture technique</h2>
+              <h2 className="mb-4 font-display text-2xl font-bold">{t('projects.architecture')}</h2>
               <OpenAIArchitectureDiagram layers={project.architectureLayers} />
             </section>
           )}
@@ -211,7 +220,7 @@ export function ProjectDetailPage() {
             <section className="space-y-6">
               <div className="flex items-center gap-2.5 border-b border-theme pb-3">
                 <Layers className="h-5 w-5 text-electric dark:text-cyanaccent" />
-                <h2 className="font-display text-2xl font-bold">Étude de cas complète</h2>
+                <h2 className="font-display text-2xl font-bold">{t('projects.caseStudyTitle')}</h2>
               </div>
               <div className="space-y-5">
                 {project.caseStudySections.map((sec) => (
@@ -228,14 +237,14 @@ export function ProjectDetailPage() {
             <>
               {project.problem && (
                 <section className="surface-card rounded-2xl p-6 sm:p-7">
-                  <h2 className="font-display text-xl font-bold">Problématique</h2>
+                  <h2 className="font-display text-xl font-bold">{t('projects.problem')}</h2>
                   <RichTextView content={project.problem} className="mt-3 text-sm sm:text-base" />
                 </section>
               )}
 
               {project.objectives.length > 0 && (
                 <section className="surface-card rounded-2xl p-6 sm:p-7">
-                  <h2 className="font-display text-xl font-bold">Objectifs</h2>
+                  <h2 className="font-display text-xl font-bold">{t('projects.objectives')}</h2>
                   <ul className="mt-4 space-y-2.5">
                     {project.objectives.map((obj, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-sm text-secondary-theme sm:text-base">
@@ -249,7 +258,7 @@ export function ProjectDetailPage() {
 
               {project.solution && (
                 <section className="surface-card rounded-2xl p-6 sm:p-7">
-                  <h2 className="font-display text-xl font-bold">Solution apportée</h2>
+                  <h2 className="font-display text-xl font-bold">{t('projects.solution')}</h2>
                   <RichTextView content={project.solution} className="mt-3 text-sm sm:text-base" />
                 </section>
               )}
@@ -258,17 +267,13 @@ export function ProjectDetailPage() {
 
           {/* Gallery */}
           <section>
-            <h2 className="mb-4 font-display text-2xl font-bold">Galerie & captures</h2>
+            <h2 className="mb-4 font-display text-2xl font-bold">{t('projects.gallery')}</h2>
             {project.gallery && project.gallery.length > 0 ? (
               <ProjectGallery images={project.gallery} projectTitle={project.title} />
             ) : (
               <div className="surface-card flex flex-col items-center justify-center rounded-2xl border-dashed px-6 py-12 text-center">
                 <ImageIcon className="mb-3 h-8 w-8 text-muted" />
-                <p className="text-sm font-medium">Aucune capture d’écran importée pour le moment</p>
-                <p className="mt-1 max-w-md text-xs text-muted">
-                  Aucune image fictive n’est affichée. Les captures authentiques peuvent être
-                  ajoutées à tout moment depuis la gestion des projets dans le CMS.
-                </p>
+                <p className="text-sm font-medium">{t('projects.noGallery')}</p>
               </div>
             )}
           </section>
@@ -279,7 +284,7 @@ export function ProjectDetailPage() {
           {project.features.length > 0 && (
             <section className="surface-card rounded-2xl p-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Fonctionnalités clés
+                {t('projects.features')}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-secondary-theme">
                 {project.features.map((feat, idx) => (
@@ -295,7 +300,7 @@ export function ProjectDetailPage() {
           {project.contributions.length > 0 && (
             <section className="surface-card rounded-2xl p-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Contributions réalisées
+                {t('projects.contributions')}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-secondary-theme">
                 {project.contributions.map((item, idx) => (
@@ -311,7 +316,7 @@ export function ProjectDetailPage() {
           {project.technologies.length > 0 && (
             <section className="surface-card rounded-2xl p-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                Technologies & outils
+                {t('projects.technologies')}
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
@@ -327,15 +332,15 @@ export function ProjectDetailPage() {
           )}
 
           <div className="surface-card rounded-2xl p-6">
-            <h3 className="font-display text-base font-bold">Discuter de ce projet</h3>
+            <h3 className="font-display text-base font-bold">{t('projects.discussTitle')}</h3>
             <p className="mt-2 text-xs leading-relaxed text-muted">
-              Intéressé par cette approche technique ou une collaboration similaire ?
+              {t('projects.discussDesc')}
             </p>
             <Link
               to="/contact"
               className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
             >
-              Me contacter
+              {t('hero.contact')}
             </Link>
           </div>
         </aside>
@@ -347,17 +352,17 @@ export function ProjectDetailPage() {
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-                Découvrir aussi
+                {t('projects.relatedEyebrow')}
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-                Projets similaires
+                {t('projects.relatedTitle')}
               </h2>
             </div>
             <Link
               to="/projets"
               className="text-sm font-medium text-electric hover:underline dark:text-cyanaccent"
             >
-              Voir tout
+              {t('projects.seeAll')}
             </Link>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

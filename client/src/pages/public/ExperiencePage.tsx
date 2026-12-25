@@ -4,31 +4,39 @@ import { publicApi } from '../../services/publicApi';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useLanguage } from '../../context/LanguageContext';
+import { localizeExperience } from '../../utils/i18nContent';
 
 export function ExperiencePage() {
+  const { lang, t } = useLanguage();
   useDocumentMeta({
-    title: 'Expériences professionnelles — FAYOMI Jésutola Ezéchias',
+    title:
+      lang === 'en'
+        ? 'Work Experience — FAYOMI Jésutola Ezéchias'
+        : 'Expériences professionnelles — FAYOMI Jésutola Ezéchias',
     description:
-      'Missions techniques, expériences professionnelles et engagement pédagogique en développement web.',
+      lang === 'en'
+        ? 'Engineering roles, professional engagements, and web development teaching.'
+        : 'Missions techniques, expériences professionnelles et engagement pédagogique en développement web.',
   });
 
-  const { data: items, isLoading } = useQuery({
+  const { data: rawItems, isLoading } = useQuery({
     queryKey: ['public-experiences'],
     queryFn: publicApi.getExperiences,
   });
+  const items = rawItems?.map((e) => localizeExperience(e, lang));
 
   return (
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-          Parcours professionnel
+          {t('exp.eyebrow')}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-          Expériences professionnelles
+          {t('exp.title')}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-secondary-theme">
-          Missions de développement, gestion de données, design UX/UI et transmission pédagogique.
-          Les dates non confirmées restent modifiables dans l’espace d’administration.
+          {t('exp.subtitle')}
         </p>
       </div>
 
@@ -93,7 +101,7 @@ export function ExperiencePage() {
                 {exp.responsibilities.length > 0 && (
                   <div className="mt-5">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-                      Missions & responsabilités
+                      {t('exp.responsibilities')}
                     </h3>
                     <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                       {exp.responsibilities.map((resp, idx) => (
@@ -112,7 +120,7 @@ export function ExperiencePage() {
                 {exp.contributions.length > 0 && (
                   <div className="mt-5 border-t border-theme pt-4">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-                      Principales contributions
+                      {t('exp.contributions')}
                     </h3>
                     <ul className="mt-2 space-y-1.5 text-sm text-secondary-theme">
                       {exp.contributions.map((c, idx) => (

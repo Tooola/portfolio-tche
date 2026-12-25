@@ -8,10 +8,11 @@ import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
+import { localizeProject } from '../../utils/i18nContent';
 import { cn, PROJECT_CATEGORIES } from '../../utils/helpers';
 
 export function ProjectsPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   useDocumentMeta({
     title: 'Portfolio & Projets — FAYOMI Jésutola Ezéchias',
     description:
@@ -28,7 +29,7 @@ export function ProjectsPage() {
   });
 
   const filtered = useMemo(() => {
-    const list = projects ?? [];
+    const list = (projects ?? []).map((p) => localizeProject(p, lang));
     const query = search.trim().toLowerCase();
     return list.filter((p) => {
       const matchCat = activeCategory === 'all' || p.category === activeCategory;
@@ -36,10 +37,10 @@ export function ProjectsPage() {
         !query ||
         p.title.toLowerCase().includes(query) ||
         p.shortDescription.toLowerCase().includes(query) ||
-        p.technologies.some((t) => t.toLowerCase().includes(query));
+        p.technologies.some((tItem) => tItem.toLowerCase().includes(query));
       return matchCat && matchSearch;
     });
-  }, [projects, activeCategory, search]);
+  }, [projects, activeCategory, search, lang]);
 
   const setCategory = (value: string) => {
     if (value === 'all') {

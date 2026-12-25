@@ -4,6 +4,8 @@ import { publicApi } from '../../services/publicApi';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useLanguage } from '../../context/LanguageContext';
+import { localizeSkillCategory } from '../../utils/i18nContent';
 
 const ICON_MAP: Record<string, typeof Code2> = {
   code: Code2,
@@ -14,29 +16,35 @@ const ICON_MAP: Record<string, typeof Code2> = {
 };
 
 export function SkillsPage() {
+  const { lang, t } = useLanguage();
   useDocumentMeta({
-    title: 'Compétences techniques — FAYOMI Jésutola Ezéchias',
+    title:
+      lang === 'en'
+        ? 'Technical Skills — FAYOMI Jésutola Ezéchias'
+        : 'Compétences techniques — FAYOMI Jésutola Ezéchias',
     description:
-      'Compétences structurées en développement logiciel, data analytics & IA, UI/UX design et infrastructure.',
+      lang === 'en'
+        ? 'Categorized skills in software development, data analytics & AI, UI/UX design, and infrastructure.'
+        : 'Compétences structurées en développement logiciel, data analytics & IA, UI/UX design et infrastructure.',
   });
 
-  const { data: categories, isLoading } = useQuery({
+  const { data: rawCategories, isLoading } = useQuery({
     queryKey: ['public-skills'],
     queryFn: publicApi.getSkills,
   });
+  const categories = rawCategories?.map((c) => localizeSkillCategory(c, lang));
 
   return (
     <div className="container-page py-14 sm:py-20">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric dark:text-cyanaccent">
-          Savoir-faire technique
+          {t('skills.eyebrow')}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-          Compétences techniques
+          {t('skills.title')}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-secondary-theme">
-          Organisation claire par domaine d’intervention, sans pourcentages arbitraires ni barres
-          de maîtrise fictives.
+          {t('skills.subtitle')}
         </p>
       </div>
 

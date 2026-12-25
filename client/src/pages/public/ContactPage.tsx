@@ -10,6 +10,7 @@ import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { getVisitorId } from '../../hooks/useAnalyticsTracker';
+import { localizeProfile, localizeSettings } from '../../utils/i18nContent';
 import { buildWhatsAppUrl } from '../../utils/helpers';
 
 const contactSchema = z.object({
@@ -34,7 +35,7 @@ export function ContactPage() {
   });
 
   const toast = useToast();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
 
   const { data: bootstrap } = useQuery({
@@ -42,8 +43,8 @@ export function ContactPage() {
     queryFn: publicApi.bootstrap,
   });
 
-  const profile = bootstrap?.profile;
-  const settings = bootstrap?.settings;
+  const profile = localizeProfile(bootstrap?.profile, lang);
+  const settings = localizeSettings(bootstrap?.settings, lang);
 
   const contactEmail = settings?.contactEmail || profile?.email || '';
   const whatsapp = settings?.whatsapp || profile?.whatsapp || '';
@@ -91,14 +92,16 @@ export function ContactPage() {
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-5">
           <div className="surface-card rounded-2xl p-6 space-y-5">
-            <h2 className="font-display text-lg font-bold">Coordonnées</h2>
+            <h2 className="font-display text-lg font-bold">{t('contact.infoTitle')}</h2>
 
             <div className="flex items-start gap-3.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-electric dark:text-cyanaccent">
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-muted">Localisation</p>
+                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                  {t('contact.location')}
+                </p>
                 <p className="mt-0.5 text-sm font-semibold">{location}</p>
               </div>
             </div>
@@ -109,7 +112,9 @@ export function ContactPage() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted">E-mail</p>
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                    {t('contact.email')}
+                  </p>
                   <a
                     href={`mailto:${contactEmail}`}
                     className="mt-0.5 block truncate text-sm font-semibold transition hover:text-electric dark:hover:text-cyanaccent"
@@ -126,14 +131,16 @@ export function ContactPage() {
                   <MessageCircle className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted">WhatsApp</p>
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                    {t('contact.whatsapp')}
+                  </p>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-0.5 inline-block text-sm font-semibold transition hover:text-emerald-600 dark:hover:text-emerald-400"
                   >
-                    Démarrer une conversation
+                    {t('contact.whatsappCta')}
                   </a>
                 </div>
               </div>
@@ -145,14 +152,16 @@ export function ContactPage() {
                   <Linkedin className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted">LinkedIn</p>
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                    {t('contact.linkedin')}
+                  </p>
                   <a
                     href={linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-0.5 inline-block text-sm font-semibold transition hover:text-electric dark:hover:text-cyanaccent"
                   >
-                    Voir le profil LinkedIn
+                    {t('contact.linkedinCta')}
                   </a>
                 </div>
               </div>
@@ -160,8 +169,7 @@ export function ContactPage() {
 
             {!contactEmail && !whatsappUrl && !linkedin && (
               <p className="rounded-xl border border-dashed border-theme p-3.5 text-xs leading-relaxed text-muted">
-                Les coordonnées directes (e-mail, WhatsApp, LinkedIn) sont administrables depuis le
-                CMS et s’afficheront ici automatiquement dès leur saisie.
+                {t('contact.emptyInfo')}
               </p>
             )}
           </div>
@@ -169,7 +177,7 @@ export function ContactPage() {
           {profile?.availability?.note && (
             <div className="surface-card rounded-2xl p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-electric dark:text-cyanaccent">
-                Disponibilité
+                {t('contact.availability')}
               </p>
               <p className="mt-2 text-sm font-semibold">{profile.availability.label}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
@@ -186,13 +194,12 @@ export function ContactPage() {
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-500">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
-                <h2 className="font-display text-2xl font-bold">Message envoyé</h2>
+                <h2 className="font-display text-2xl font-bold">{t('contact.sentTitle')}</h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-secondary-theme">
-                  Merci pour votre message. Il a bien été enregistré et je vous répondrai dès que
-                  possible.
+                  {t('contact.sentDesc')}
                 </p>
                 <Button variant="secondary" className="mt-6" onClick={() => setSubmitted(false)}>
-                  Envoyer un autre message
+                  {t('contact.sendAnother')}
                 </Button>
               </div>
             ) : (

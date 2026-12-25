@@ -11,6 +11,12 @@ import {
 } from 'lucide-react';
 import { publicApi } from '../../services/publicApi';
 import { useLanguage } from '../../context/LanguageContext';
+import {
+  localizeCampaign,
+  localizeProfile,
+  localizeProject,
+  localizeSettings,
+} from '../../utils/i18nContent';
 import { HeroCarousel } from '../../components/hero/HeroCarousel';
 import { ProjectCard } from '../../components/projects/ProjectCard';
 import { Skeleton } from '../../components/ui/Skeleton';
@@ -24,17 +30,17 @@ const EXPERTISE_ICONS: Record<string, typeof Code2> = {
 };
 
 export function HomePage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { data: bootstrap, isLoading } = useQuery({
     queryKey: ['public-bootstrap'],
     queryFn: publicApi.bootstrap,
     staleTime: 60_000,
   });
 
-  const profile = bootstrap?.profile;
-  const settings = bootstrap?.settings;
-  const featured = bootstrap?.featuredProjects ?? [];
-  const activeCampaigns = bootstrap?.activeCampaigns ?? [];
+  const profile = localizeProfile(bootstrap?.profile, lang);
+  const settings = localizeSettings(bootstrap?.settings, lang);
+  const featured = (bootstrap?.featuredProjects ?? []).map((p) => localizeProject(p, lang));
+  const activeCampaigns = (bootstrap?.activeCampaigns ?? []).map((c) => localizeCampaign(c, lang));
   const carouselConfig = bootstrap?.carouselConfig;
 
   return (
