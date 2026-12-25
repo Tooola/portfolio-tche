@@ -1,1 +1,4 @@
-/*    /index.html   200
+/api/*        https://portfolio-tche.onrender.com/api/:splat   200!
+/sitemap.xml  https://portfolio-tche.onrender.com/sitemap.xml  200!
+/robots.txt   https://portfolio-tche.onrender.com/robots.txt   200!
+/*            /index.html                                      200
