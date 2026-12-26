@@ -60,7 +60,7 @@ export function AdminSetupPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-24 pt-10">
       <div className="bg-hero-radial-light dark:bg-hero-radial-dark pointer-events-none absolute inset-0" />
       <div className="surface-card relative w-full max-w-lg rounded-3xl p-8 shadow-card sm:p-10">
         <Link

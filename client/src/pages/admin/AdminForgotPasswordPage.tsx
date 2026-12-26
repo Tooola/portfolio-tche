@@ -27,7 +27,7 @@ export function AdminForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center px-4 pb-24 pt-10">
       <div className="surface-card w-full max-w-md rounded-3xl p-8 shadow-card">
         <Link
           to="/admin/login"
